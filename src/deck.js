@@ -113,7 +113,6 @@ const slides=[
     <svg viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true">${i?'<path d="M0 22 H52 Q64 22 64 34V66Q64 78 52 78H0 M64 50H320"/><rect x="60" y="39" width="37" height="21" rx="3"/>':'<path d="M0 22H130Q143 22 143 35 T157 44 H320 M0 78H151Q163 78 163 67T177 58H320"/>'}</svg>
     ${symbol(i?'switch':'recorder')}<span class="cable-cut">${icon('close')}</span></div>
     ${list(i?[['Kelebihan','Banyak kamera bisa berbagi jalur antargedung.'],['Kekurangan','Satu jalur putus bisa mengganggu banyak kamera.']]:[['Kelebihan','Kabel koaksial lama yang masih layak bisa dipakai lagi.'],['Kekurangan','Tiap kamera perlu jalur kabel dan input DVR sendiri.']])}</article>`).join('')}</div>
-    <p class="row-note"><strong>Hibrida (XVR)</strong> dapat menggabungkan kamera lama dan baru yang kompatibel untuk penggantian bertahap.</p>
   </div>`],
   ['16 kamera di dua gedung','scenario',`<div class="school">
     <div class="school-head">${heading('16 kamera di dua gedung')}<p>Simulasi jaringan IP dengan satu switch PoE per gedung dan NVR pusat di Gedung A.</p></div>
@@ -135,7 +134,7 @@ const slides=[
   ['Kesimpulan dan tanya jawab','end',`<div class="story closing"><div>
     ${heading('Rekaman <em>09.50</em><br>masih bisa dilihat.')}
     <p>Selama jalur lokal dan perekam tetap berfungsi, putusnya internet saja tidak menghentikan rekaman di sekolah.</p>
-    ${list([['Analog','Saat koaksial lama masih layak.'],['IP','Saat jaringan antargedung tersedia.'],['Hibrida','Saat mengganti perangkat bertahap.']])}
+    ${list([['Analog','Saat koaksial lama masih layak.'],['IP','Saat jaringan antargedung tersedia.']])}
     </div>
     <div>${screen(true)}<div class="scrub"><span>09.45</span><input type="range" aria-label="Waktu simulasi putar ulang" min="0" max="600" step="1" value="300"><span>09.55</span></div><h3>Ada pertanyaan?</h3></div></div>`]
 ];

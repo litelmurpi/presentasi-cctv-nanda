@@ -28,13 +28,12 @@ export const pocketNotes=[
    'Analog memerlukan jalur kabel dan input DVR yang tersedia.',
    'IP memerlukan port, daya PoE, kapasitas jaringan, dan kanal NVR yang cukup.'],
   ['Analog bisa memakai koaksial lama yang layak. Setiap kamera butuh jalur sendiri.',
-   'IP bisa berbagi satu jalur antargedung. Satu sambungan putus bisa berdampak pada banyak kamera.',
-   'XVR untuk migrasi bertahap. Periksa dukungan kanal analog dan IP secara bersamaan.'],
+   'IP bisa berbagi satu jalur antargedung. Satu sambungan putus bisa berdampak pada banyak kamera.'],
   ['Di A, 4 kamera di koridor dan 4 di pintu ruang praktik. Di B, 2 di gerbang dan 6 di parkiran. NVR di A.',
    'Pada 2 Mb/s per kamera, serat membawa 16 Mb/s dari B. NVR menerima 32 Mb/s. Tujuh hari ≈ 2,42 TB.',
    'Internet putus, 16 kanal tetap tersambung. Serat putus, hanya 8 kamera A sampai ke NVR. Periksa parkiran pukul 09.50.'],
   ['Kejadian pukul 09.50 bisa diperiksa jika sistem lokal tetap merekam.',
-   'Koaksial layak mendukung analog. Jaringan antargedung mendukung IP. Hibrida untuk migrasi bertahap.',
+   'Koaksial layak mendukung analog. Jaringan antargedung mendukung IP.',
    'Ucapkan terima kasih dan persilakan audiens bertanya.']
 ];
 export function parseNotes(md){

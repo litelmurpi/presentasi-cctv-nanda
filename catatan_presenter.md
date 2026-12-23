@@ -112,8 +112,6 @@ Jika sekolah sudah punya kabel koaksial yang kondisinya baik, memakai kembali ka
 
 Pada sistem IP, kamera bisa dikumpulkan di switch terdekat. Ini memudahkan pemasangan di beberapa gedung. Namun, satu sambungan yang dipakai bersama juga bisa menjadi titik gangguan bagi banyak kamera.
 
-Kalau kamera lama masih berfungsi dan penggantian dilakukan bertahap, kita bisa mempertimbangkan perekam hibrida atau XVR. Kita harus mengecek berapa kamera analog dan IP yang bisa direkam bersamaan oleh model tersebut.
-
 *Alihkan perhatian ke peta dua gedung pada slide berikutnya.*
 
 ## 11. Studi kasus · 16 kamera di dua gedung
@@ -140,7 +138,7 @@ Jadi, petugas perlu memilih kamera parkiran yang tepat dan memutar rekaman sekit
 
 Kesimpulannya, petugas masih bisa memeriksa rekaman saat internet putus jika sistem lokal tetap merekam. Untuk memastikan hasilnya, kita perlu menelusuri jalur kamera sampai penyimpanan dan mencoba memutar ulang video.
 
-Saat memilih sistem, saya akan melihat kondisi lokasi. Kabel koaksial yang masih bagus bisa dimanfaatkan untuk sistem analog. Jaringan antargedung yang sudah tersedia mendukung pilihan IP. Kalau pembaruan dilakukan bertahap, kita bisa menilai pilihan hibrida.
+Saat memilih sistem, saya akan melihat kondisi lokasi. Kabel koaksial yang masih bagus bisa dimanfaatkan untuk sistem analog. Jaringan antargedung yang sudah tersedia mendukung pilihan IP.
 
 Terima kasih atas perhatiannya. Saya persilakan jika ada pertanyaan.
 
