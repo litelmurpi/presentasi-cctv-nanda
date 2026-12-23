@@ -63,7 +63,7 @@ const slides=[
   ['CCTV Analog dan IP Camera','cover',`<div class="opener">
       <div class="headline"><h1>CCTV Analog<br><em>dan IP Camera</em></h1>
         <p>Bagaimana kamera merekam<br>kejadian di sekolah?</p>
-        <div class="presenter"><span></span><strong>Wisnu Hananda Wibowo</strong><i></i>SMK Negeri 1 Tulung</div>
+        <div class="presenter"><span></span><strong>Wisnu Hananda Wibowo &amp; Akhdan Ziyad Dapa Ul Hag</strong><i></i>SMK Negeri 1 Tulung</div>
       </div>
       <div class="product">
         ${frame}<span class="record"><i></i>CAM 01</span>
