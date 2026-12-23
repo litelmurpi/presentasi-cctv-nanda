@@ -1,0 +1,17 @@
+node_modules/
+.test-results/
+.DS_Store
+dist/
+
+# Arsip & file mentah / catatan internal (tidak dibutuhkan build Vercel)
+presentasi-cctv-nanda.zip
+orca-paste-*.png
+Logo-Rasi-scaled-2048x752.webp
+LOGO-TERBARU-SMK-NEGERI-1-TULUNG.jpeg
+PLAN_PRESENTASI_CCTV.md
+walkthrough.md
+DESIGN.md
+tugas_cctv_nanda.md
+materi_presentasi_cctv.md
+teks_slide_cctv.md
+docs/

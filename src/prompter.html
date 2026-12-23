@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#111721">
+<title>Teleprompter Nanda · CCTV</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111721'/%3E%3Cpath d='M11 6H6v20h5M21 6h5v20h-5M10 12h12m-12 4h12m-12 4h7' fill='none' stroke='%23ff7478' stroke-width='2'/%3E%3C/svg%3E">
+<style>/* STYLES */</style>
+</head>
+<body>
+<svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 1 1 10 3a7.8 7.8 0 0 0 11 11Z"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.6" d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="again" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="pace" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0H3Z M12 14l5-6"/><circle cx="12" cy="14" r="1"/></symbol>
+  <symbol id="script" viewBox="0 0 24 24"><path d="M7 4H3v16h4M17 4h4v16h-4M7 9h10M7 12h10M7 15h6"/></symbol>
+</svg>
+<div id="app">
+  <aside aria-label="Daftar naskah">
+    <h2><svg><use href="#script"/></svg>Naskah Nanda</h2>
+    <nav class="choices" aria-label="Pilih slide"></nav>
+  </aside>
+  <main>
+    <header>
+      <div class="top">
+        <button id="open-list" aria-haspopup="dialog" aria-label="Pilih slide">
+          <svg><use href="#list"/></svg><span>Slide <b id="number">01</b> <span class="muted">/ 12</span></span><svg class="arrow"><use href="#down"/></svg>
+        </button>
+        <div class="actions">
+          <button id="theme" aria-label="Gunakan tema terang" title="Tema terang atau gelap"><svg><use href="#sun"/></svg></button>
+          <button id="type" aria-label="Pengaturan baca" aria-haspopup="dialog">Aa</button>
+        </div>
+      </div>
+      <h1 id="title" aria-live="polite"></h1>
+      <div class="modes" role="group" aria-label="Tampilan catatan">
+        <button data-mode="script" aria-pressed="true">Naskah</button>
+        <button data-mode="points" aria-pressed="false">Poin inti</button>
+        <button data-mode="qa" aria-pressed="false">Tanya jawab</button>
+      </div>
+    </header>
+    <article id="reader" aria-labelledby="title" tabindex="0">
+      <div id="lines"></div>
+    </article>
+    <section id="questions" hidden aria-label="Latihan tanya jawab">
+      <label class="search"><svg><use href="#search"/></svg><input id="filter" type="search" placeholder="Cari pertanyaan atau jawaban" aria-label="Cari pertanyaan atau jawaban"></label>
+      <div id="answers"></div>
+      <p id="empty" role="status" hidden>Belum ada yang cocok. Coba kata lain, misalnya “PoE” atau “internet”.</p>
+    </section>
+    <footer>
+      <div id="transport">
+        <div class="time-row">
+          <div class="clock"><time id="elapsed">00:00</time> <span>/</span> <time id="duration"></time></div>
+          <button id="tempo" aria-label="Atur kecepatan gulir" aria-haspopup="dialog"><svg><use href="#pace"/></svg><span>1×</span></button>
+        </div>
+        <input type="range" id="seek" min="0" step="0.1" value="0" max="25" aria-label="Posisi baca">
+      </div>
+      <div class="controls">
+        <button id="back" aria-label="Slide sebelumnya"><svg><use href="#left"/></svg></button>
+        <button id="toggle"><svg><use href="#play"/></svg><span>Mulai</span></button>
+        <button id="forward" aria-label="Slide berikutnya"><svg><use href="#left"/></svg></button>
+      </div>
+    </footer>
+  </main>
+</div>
+<dialog id="picker" aria-labelledby="picker-title">
+  <div class="sheet-head"><h2 id="picker-title">Naskah Nanda</h2><button class="close" aria-label="Tutup daftar"><svg><use href="#close"/></svg></button></div>
+  <nav class="choices" aria-label="Pilih slide"></nav>
+</dialog>
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="sheet-head"><h2 id="settings-title">Pengaturan baca</h2><button class="close" aria-label="Tutup pengaturan"><svg><use href="#close"/></svg></button></div>
+  <label for="size">Ukuran teks <output id="size-out" for="size"></output></label>
+  <input type="range" id="size" min="18" max="40" step="1">
+  <label for="speed">Kecepatan gulir <output id="speed-out" for="speed"></output></label>
+  <input type="range" id="speed" min="0.5" max="2" step="0.1">
+  <p>Kecepatan 1× mengikuti durasi latihan. Guliran berhenti di akhir setiap slide.</p>
+  <label class="check"><input type="checkbox" id="directions"> Tampilkan arahan panggung</label>
+  <div class="sheet-foot"><button id="defaults">Setel ulang</button><button id="done">Selesai</button></div>
+</dialog>
+<noscript>Aktifkan JavaScript untuk membaca naskah.</noscript>
+<script type="application/json" id="notes">/* NOTES */</script>
+<script>/* APP */</script>
+</body>
+</html>
