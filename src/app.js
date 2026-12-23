@@ -123,14 +123,15 @@ instants.forEach((b,i)=>b.onclick=()=>{
   question.textContent=chronology[i][1];note.replaceChildren(chronology[i][0]+' ',question);pulse(note);
 });
 const cut=$('.cut-link'),consequence=$('.tradeoffs .row-note');
-const originalTrade=consequence.cloneNode(true);
+const originalTrade=consequence?consequence.cloneNode(true):null;
 cut.onclick=()=>{
   const off=$('.tradeoffs').classList.toggle('disrupted');
   cut.setAttribute('aria-pressed',off);
   $('span',cut).textContent=off?'Sambungkan kembali':'Putuskan satu jalur';
+  if(!consequence)return;
   consequence.setAttribute('aria-live','polite');
   if(off)consequence.textContent='Satu kabel analog putus, satu kamera terdampak. Jalur bersama IP putus, kedua kamera terputus dari pusat.';
-  else consequence.replaceChildren(...originalTrade.cloneNode(true).childNodes);
+  else if(originalTrade)consequence.replaceChildren(...originalTrade.cloneNode(true).childNodes);
   pulse(consequence);
 };
 all('.what [data-tab]').forEach((b,i)=>b.onclick=()=>{
