@@ -2,20 +2,22 @@
   'use strict';
   const $ = query=>document.querySelector(query);
   const $$ = query=>Array.from(document.querySelectorAll(query));
-  const {slides,questions}=JSON.parse($('#notes').textContent);
+  const versions=JSON.parse($('#notes').textContent);
+  const version=new URLSearchParams(location.search).get('versi')==='web'?'web':'pptx';
+  const {slides,questions}=versions[version];
   const root=document.documentElement, reader=$('#reader'), lines=$('#lines'), seek=$('#seek');
   const play=$('#toggle'), picker=$('#picker'), settings=$('#settings');
   const pad=n=>String(n).padStart(2,'0');
   const clock=seconds=>pad(Math.floor(seconds/60))+':'+pad(Math.floor(seconds%60));
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
   const svg=name=>`<svg aria-hidden="true"><use href="#${name}"/></svg>`;
-  const key='nanda-cctv:teleprompter:1';
+  const key='nanda-cctv:teleprompter:'+version+':1';
   let saved={};
   try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
   const defaults={size:25,speed:1,theme:'dark',directions:true};
   const prefs={...defaults,...saved.prefs};
-  const hashIndex=()=>/^#(?:[1-9]|1[012])$/.test(location.hash)?Number(location.hash.slice(1))-1:null;
-  let index=hashIndex()??clamp(Number(saved.index)||0,0,11);
+  const hashIndex=()=>{const n=Number(location.hash.slice(1));return /^#[1-9][0-9]*$/.test(location.hash)&&n<=slides.length?n-1:null};
+  let index=hashIndex()??clamp(Number(saved.index)||0,0,slides.length-1);
   let mode=saved.mode==='points'?'points':'script';
   let seconds=index===saved.index?clamp(Number(saved.seconds)||0,0,slides[index].seconds):0;
   let running=false,frame=0,previous=0,wakeLock=null,lastSaved=0;
@@ -91,7 +93,7 @@
   }
   function controls(){
     $('#number').textContent=pad(index+1);
-    $('#open-list').setAttribute('aria-label','Pilih slide, sekarang '+(index+1)+' dari 12');
+    $('#open-list').setAttribute('aria-label','Pilih slide, sekarang '+(index+1)+' dari '+slides.length);
     $('#title').textContent=slides[index].title;
     $('#back').disabled=index===0;$('#forward').disabled=index===slides.length-1;
     $('#duration').textContent=clock(slides[index].seconds);
@@ -250,6 +252,9 @@
   addEventListener('hashchange',()=>go(hashIndex()??0));
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   addEventListener('pagehide',stop);
+  $('#version').value=version;
+  $('#version').onchange=e=>{const target=new URL(location.href);target.searchParams.set('versi',e.target.value);target.hash='';location.href=target.href};
+  $('.muted').textContent='/ '+slides.length;
   setPrefs();render();
   document.fonts.ready.then(relayout);
   new ResizeObserver(relayout).observe(reader);

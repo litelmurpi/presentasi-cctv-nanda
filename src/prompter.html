@@ -34,13 +34,14 @@
     <header>
       <div class="top">
         <button id="open-list" aria-haspopup="dialog" aria-label="Pilih slide">
-          <svg><use href="#list"/></svg><span>Slide <b id="number">01</b> <span class="muted">/ 12</span></span><svg class="arrow"><use href="#down"/></svg>
+          <svg><use href="#list"/></svg><span>Slide <b id="number">01</b> <span class="muted">/ 14</span></span><svg class="arrow"><use href="#down"/></svg>
         </button>
         <div class="actions">
           <button id="theme" aria-label="Gunakan tema terang" title="Tema terang atau gelap"><svg><use href="#sun"/></svg></button>
           <button id="type" aria-label="Pengaturan baca" aria-haspopup="dialog">Aa</button>
         </div>
       </div>
+      <label class="version-label">Versi presentasi <select id="version" aria-label="Versi presentasi"><option value="pptx">PPTX statis · 19 slide</option><option value="web">Website · 14 slide</option></select></label>
       <h1 id="title" aria-live="polite"></h1>
       <div class="modes" role="group" aria-label="Tampilan catatan">
         <button data-mode="script" aria-pressed="true">Naskah</button>

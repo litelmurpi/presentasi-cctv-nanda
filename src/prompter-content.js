@@ -32,18 +32,34 @@ export const pocketNotes=[
   ['Di A, 4 kamera di koridor dan 4 di pintu ruang praktik. Di B, 2 di gerbang dan 6 di parkiran. NVR di A.',
    'Pada 2 Mb/s per kamera, serat membawa 16 Mb/s dari B. NVR menerima 32 Mb/s. Tujuh hari ≈ 2,42 TB.',
    'Internet putus, 16 kanal tetap tersambung. Serat putus, hanya 8 kamera A sampai ke NVR. Periksa parkiran pukul 09.50.'],
+  ['16 kamera × 2 Mb/s = 32 Mb/s total.', '32 ÷ 8 = 4 MB/s. Tujuh hari ≈ 2,42 TB video bersih.', 'Asumsi rekam terus-menerus tanpa audio. Sediakan ruang tambahan.'],
+  ['Semua gelap: periksa daya, monitor, input dan HDMI.', 'Satu kamera hilang: periksa daya atau PoE, kabel, konektor dan port.', 'Buram: periksa fokus, pencahayaan dan jalur. Rekaman kosong: periksa waktu, jadwal, HDD dan putar ulang.'],
   ['Kejadian pukul 09.50 bisa diperiksa jika sistem lokal tetap merekam.',
    'Koaksial layak mendukung analog. Jaringan antargedung mendukung IP.',
    'Ucapkan terima kasih dan persilakan audiens bertanya.']
 ];
-export function parseNotes(md){
+export const pptxNotes=[
+  ...pocketNotes.slice(0,2),
+  ['Tayangan langsung menunjukkan kondisi sekarang.', 'Rekaman dipilih berdasarkan kanal, tanggal, dan waktu.', 'Putar ulang untuk memastikan rekaman tersimpan. Batasi akses.'],
+  ...pocketNotes.slice(2,6),
+  ['Analog menggunakan BNC dan koaksial ke DVR, dengan daya sesuai perangkat.', 'IP menggunakan RJ45 dan Ethernet, dengan PoE bila didukung.', 'UTP juga bisa membawa video analog melalui balun. Periksa spesifikasi.'],
+  ...pocketNotes.slice(6,9),
+  ['Analog memerlukan input dan format DVR yang cocok.', 'IP memerlukan kanal dan kapasitas NVR, port, serta daya PoE.', 'Analog juga bisa HD. Uji hasil siang dan malam.'],
+  ...pocketNotes.slice(9,11),
+  ['Internet putus: 16 kamera tetap dapat direkam jika sistem lokal sehat.', 'Serat putus: delapan kamera B tidak sampai ke NVR di A.', 'Monitor mati bisa tetap merekam. HDD gagal bisa membuat rekaman hilang.'],
+  ...pocketNotes.slice(11,13),
+  ['Tentukan apakah semua kanal atau satu kamera terdampak.', 'Periksa daya, konektor, kabel, port jaringan, dan PoE.', 'Periksa jadwal serta HDD, uji putar ulang, dan catat hasil untuk petugas.'],
+  ...pocketNotes.slice(13)
+];
+export function parseNotes(md, points=pocketNotes){
+
   const text=md.replace(/\r/g,'');
   const [script,quiz]=text.split('## Latihan tanya jawab');
   const slides=script.split(/^## (?=\d{2}\.)/m).slice(1).map((chunk,i)=>{
     const [heading,timing,...paras]=chunk.trim().split(/\n{2,}/);
     const [,n,title]=heading.match(/^(\d{2})\. (.+)$/);
     const [,seconds]=timing.match(/^\*\*(\d+) detik/);
-    if(+n!==i+1||!seconds||!paras.length||!pocketNotes[i]) throw new Error('Cek bagian '+heading);
+    if(+n!==i+1||!seconds||!paras.length||!points[i]) throw new Error('Cek bagian '+heading);
     const lines=paras.filter(p=>p!=='---').flatMap(p=>{
       const cue=p.startsWith('*')&&p.endsWith('*');
       const plain=p.replaceAll('*','');
@@ -58,11 +74,11 @@ export function parseNotes(md){
       }
       return result;
     });
-    return {title,seconds:+seconds,lines,points:pocketNotes[i]};
+    return {title,seconds:+seconds,lines,points:points[i]};
   });
   const questions=quiz.split('## Latihan terakhir')[0].split(/^### \d+\. /m).slice(1).map(item=>{
     const [question,answer]=item.trim().split('\n\n');return {question,answer:answer.replaceAll('*','')};
   });
-  if(slides.length!==12||questions.length!==12||slides.reduce((t,s)=>t+s.seconds,0)!==600)throw new Error('Periksa isi dan durasi catatan presenter.');
+  if(slides.length!==points.length||questions.length!==12)throw new Error('Periksa isi dan durasi catatan presenter.');
   return {slides,questions};
 }

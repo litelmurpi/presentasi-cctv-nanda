@@ -44,7 +44,7 @@ try{
   await click('#menu');const pdfTab=page.waitForEvent('popup');
   await click('#toc a');const pdf=await pdfTab;await pdf.waitForURL('**/presentasi_cctv.pdf',{waitUntil:'commit'});
   await pdf.close();await press('Escape');
-  for (let i=0;i<12;i++){
+  for (let i=0;i<14;i++){
     await click('#menu');await click('#toc [data-index="'+i+'"]');await stage(i+1);
   }
   await click('#next');await stage(1);
@@ -85,10 +85,10 @@ try{
   assert.equal(await page.locator('#disk').textContent(),'9,68 TB');
   await click('#reset-math');assert.equal(await page.locator('#disk').textContent(),'2,42 TB');
   await click('#capacity .close');
-  await goto(12);await page.locator('.scrub input').fill("450");assert.equal(await page.locator('.end time').textContent(),'09:52:30');
+  await goto(14);await page.locator('.scrub input').fill("450");assert.equal(await page.locator('.end time').textContent(),'09:52:30');
   await click('#next');await stage(1);
   await page.locator('button:focus').evaluateAll(els=>els.forEach(e=>e.blur()));
-  for(const [key,n] of [['Space',2],['ArrowDown',3],['ArrowUp',2],['ArrowLeft',1],['ArrowRight',2],['End',12],['Home',1]]){
+  for(const [key,n] of [['Space',2],['ArrowDown',3],['ArrowUp',2],['ArrowLeft',1],['ArrowRight',2],['End',14],['Home',1]]){
     await press(key);await stage(n);
   }
   await page.mouse.move(200,300);await page.mouse.wheel(0,130);await page.waitForTimeout(200);await stage(2);

@@ -131,6 +131,27 @@ const slides=[
       </div>
     </div>
     </div>`],
+  ['Perhitungan kapasitas penyimpanan','capacity-slide',`<div class="extra-slide">
+    ${heading('Berapa kapasitas penyimpanan?')}
+    <p>Simulasi 16 kamera merekam terus-menerus selama 7 hari, tanpa audio.</p>
+    <div class="calc-steps">
+      <div><span>01 · BITRATE TOTAL</span><strong>16 × 2 Mb/s = 32 Mb/s</strong><p>Jumlah kamera × bitrate rata-rata per kamera.</p></div>
+      <div><span>02 · DATA PER DETIK</span><strong>32 ÷ 8 = 4 MB/s</strong><p>Delapan bit setara satu byte.</p></div>
+      <div><span>03 · TUJUH HARI</span><strong>4 × 86.400 × 7 ÷ 1.000.000 ≈ 2,42 TB</strong><p>Estimasi data video bersih, memakai 1 TB = 1.000 GB.</p></div>
+    </div>
+    <p class="extra-note">Sediakan ruang tambahan untuk overhead, audio, dan perubahan bitrate. Periksa kapasitas efektif HDD.</p>
+  </div>`],
+  ['Perbaikan gangguan tampilan dan sinyal','repair-slide',`<div class="extra-slide">
+    ${heading('Saat gambar atau sinyal hilang')}
+    <p>Kenali gejalanya, telusuri jalur, lalu uji kembali tayangan dan rekaman.</p>
+    <div class="repair-grid">
+      <div><b>01</b><strong>Semua layar gelap</strong><p>Periksa listrik monitor dan DVR/NVR, input HDMI, serta kabel monitor.</p></div>
+      <div><b>02</b><strong>Satu kamera hilang</strong><p>Periksa daya atau PoE, konektor dan kabel kamera. Coba port yang diketahui berfungsi.</p></div>
+      <div><b>03</b><strong>Gambar putus atau buram</strong><p>Periksa kabel, konektor, pencahayaan dan fokus. Pada IP, periksa jaringan dan daya PoE.</p></div>
+      <div><b>04</b><strong>Gambar ada, rekaman kosong</strong><p>Periksa kanal, waktu, jadwal rekam, status HDD, lalu coba putar ulang.</p></div>
+    </div>
+    <p class="extra-note">Matikan daya sebelum memeriksa sambungan listrik. Catat hasil dan laporkan kerusakan kepada petugas.</p>
+  </div>`],
   ['Kesimpulan dan tanya jawab','end',`<div class="story closing"><div>
     ${heading('Rekaman <em>09.50</em><br>masih bisa dilihat.')}
     <p>Selama jalur lokal dan perekam tetap berfungsi, putusnya internet saja tidak menghentikan rekaman di sekolah.</p>
@@ -157,12 +178,12 @@ export function deck(){
     <header class="mast">${logos}<div class="actions"><button id="menu" aria-haspopup="dialog">${icon('contents')}<span>Daftar isi</span></button><span></span>
     <button id="full" aria-label="Layar penuh" title="Layar penuh (F)">${icon('expand')}${icon('shrink')}</button></div></header>
     <main id="deck" aria-label="Presentasi CCTV">
-      ${slides.map(([title,style,html],i)=>`<section aria-label="Slide ${i+1} dari 12. ${title}" class="slide ${style}" id="slide-${i+1}" ${i?'inert hidden':''}><div class="print-brand">${logos}<span>${num(i+1)} / 12</span></div>${html}</section>`).join('')}
+      ${slides.map(([title,style,html],i)=>`<section aria-label="Slide ${i+1} dari ${slides.length}. ${title}" class="slide ${style}" id="slide-${i+1}" ${i?'inert hidden':''}><div class="print-brand">${logos}<span>${num(i+1)} / ${slides.length}</span></div>${html}</section>`).join('')}
     </main>
     <footer>
-      <div class="counter mono"><b>01</b><span>/</span>12</div>
+      <div class="counter mono"><b>01</b><span>/</span>${slides.length}</div>
       <nav class="progress" aria-label="Pindah slide">${slides.map(([title],i)=>`<button data-index="${i}" aria-label="${num(i+1)}. ${title}" title="${title}"></button>`).join("")}</nav>
-      <input class="compact-progress" type="range" min="1" max="12" value="1" aria-label="Pilih nomor slide">
+      <input class="compact-progress" type="range" min="1" max="${slides.length}" value="1" aria-label="Pilih nomor slide">
       <div class="arrows"><button id="prev" aria-label="Slide sebelumnya" disabled>${icon("left")}</button><button id="next" aria-label="Slide berikutnya">${icon("right")}${icon("back")}</button></div>
     </footer>
     </div>

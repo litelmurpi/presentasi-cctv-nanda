@@ -255,3 +255,18 @@ tbody button[aria-pressed=true] .icon{opacity:1}
 .scrub input{appearance:none;background:linear-gradient(to right,#e54850 var(--pos),#5a667b var(--pos)) center/100% 3px no-repeat}
 .scrub input::-webkit-slider-thumb{appearance:none;background:#ff6e71;width:14px;height:14px;border-radius:50%}
 .scrub input::-moz-range-thumb{background:#ff6e71;border:none;width:14px;height:14px;border-radius:50%}
+
+/* Calculation and troubleshooting */
+.extra-slide>p{font-size:1.45rem;margin:1.2rem 0 2.2rem}
+.calc-steps,.repair-grid{display:grid;gap:1.4rem}
+.calc-steps{grid-template-columns:repeat(3,1fr)}
+.calc-steps>div,.repair-grid>div{background:var(--muted);padding:2rem;border-top:3px solid var(--accent)}
+.calc-steps span,.repair-grid b{display:block;font:500 1.15rem var(--mono);color:var(--accent);margin-bottom:1rem}
+.calc-steps strong{display:block;font:600 1.38rem var(--mono);color:var(--ink);white-space:nowrap}
+.calc-steps p,.repair-grid p{font-size:1.23rem;line-height:1.55;margin-top:.8rem}
+.repair-grid{grid-template-columns:repeat(2,1fr)}
+.repair-grid>div{padding:1.2rem 1.6rem}
+.repair-grid b{margin-bottom:.3rem}
+.repair-grid strong{font-size:1.5rem}
+.extra-slide .extra-note{font-size:1.15rem;margin:1.5rem 0 0;color:var(--text)}
+@media screen and (max-width:700px){.calc-steps,.repair-grid{grid-template-columns:1fr}.calc-steps strong{white-space:normal}}

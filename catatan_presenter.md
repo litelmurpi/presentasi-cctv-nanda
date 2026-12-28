@@ -1,8 +1,8 @@
 # Catatan presenter Nanda
 
-[Teks 12 slide](teks_slide_cctv.md) · [Materi lengkap dan sumber](materi_presentasi_cctv.md) · [Rencana presentasi](PLAN_PRESENTASI_CCTV.md)
+[Teks 14 slide](teks_slide_cctv.md) · [Materi lengkap dan sumber](materi_presentasi_cctv.md) · [Rencana presentasi](PLAN_PRESENTASI_CCTV.md)
 
-**Target latihan sekitar 10 menit, di luar tanya jawab.** Waktu tiap slide sudah mencakup jeda dan kesempatan menunjuk diagram. Gunakan naskah ini untuk latihan. Saat tampil, ingat gagasan utamanya dan gunakan bahasa sendiri.
+**Target latihan sekitar 12 menit, di luar tanya jawab.** Waktu tiap slide sudah mencakup jeda dan kesempatan menunjuk diagram. Gunakan naskah ini untuk latihan. Saat tampil, ingat gagasan utamanya dan gunakan bahasa sendiri.
 
 > **Pegangan saat gugup**  
 > Dari mana kamera mendapat daya? Ke mana video dikirim? Di mana video tersimpan?  
@@ -132,9 +132,29 @@ Sekarang kita bandingkan dua gangguan. Kalau hanya internet yang putus, jalur ta
 
 Jadi, petugas perlu memilih kamera parkiran yang tepat dan memutar rekaman sekitar pukul sembilan lewat lima puluh. Dari situ baru terlihat apakah kejadian masuk dalam jangkauan kamera.
 
-## 12. Kesimpulan dan tanya jawab
+## 12. Perhitungan kapasitas penyimpanan
 
-**45 detik · 09.15–10.00**
+**65 detik · tambahan**
+
+Untuk memperkirakan penyimpanan, kita kalikan enam belas kamera dengan rata-rata dua megabit per detik. Totalnya tiga puluh dua megabit per detik. Karena satu byte terdiri dari delapan bit, hasilnya empat megabyte per detik.
+
+Dalam satu hari ada delapan puluh enam ribu empat ratus detik. Jika dikalikan tujuh hari, kebutuhan video bersihnya sekitar dua koma empat dua terabyte. Ini memakai asumsi rekaman terus-menerus tanpa audio dan satu terabyte sama dengan seribu gigabyte. Kita tetap perlu ruang tambahan untuk overhead, audio, dan perubahan bitrate.
+
+*Tunjuk setiap langkah perhitungan.*
+
+## 13. Perbaikan gangguan tampilan dan sinyal
+
+**65 detik · tambahan**
+
+Jika semua layar gelap, saya mulai dari listrik monitor dan perekam, lalu memeriksa input dan kabel HDMI. Jika hanya satu kamera hilang, saya periksa daya atau PoE, konektor, dan kabel kamera tersebut. Port yang diketahui berfungsi bisa dipakai untuk menguji.
+
+Jika gambar buram atau putus-putus, periksa pencahayaan, fokus, kabel, dan konektor. Pada kamera IP, periksa juga jaringan serta daya PoE. Jika gambar langsung ada tetapi rekaman kosong, periksa kanal, tanggal dan jam, jadwal rekam, dan status hard disk. Terakhir, coba putar ulang.
+
+*Ingatkan untuk mematikan daya sebelum memeriksa sambungan listrik dan melapor kepada petugas.*
+
+## 14. Kesimpulan dan tanya jawab
+
+**45 detik · penutup**
 
 Kesimpulannya, petugas masih bisa memeriksa rekaman saat internet putus jika sistem lokal tetap merekam. Untuk memastikan hasilnya, kita perlu menelusuri jalur kamera sampai penyimpanan dan mencoba memutar ulang video.
 

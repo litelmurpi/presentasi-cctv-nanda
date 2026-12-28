@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import {build} from 'esbuild';
 import {deck} from '../src/deck.js';
-import {parseNotes} from '../src/prompter-content.js';
+import {parseNotes,pptxNotes} from '../src/prompter-content.js';
 const css=['style','layout'].map(f=>fs.readFileSync('src/'+f+'.css','utf8')).join('\n');
 const fonts=fs.readdirSync('assets/fonts').filter(f=>f.endsWith('.woff2')).map(f=>{
   const family=f.startsWith('poppins')?'Poppins':'IBM Plex Mono';
@@ -29,7 +29,7 @@ ${deck()}
 for(const f of ['index.html','presentasi_cctv.html'])fs.writeFileSync(f,page);
 
 // One self-contained page, also usable when copied directly to the presenter's phone.
-const notes=parseNotes(fs.readFileSync('catatan_presenter.md','utf8'));
+const notes={pptx:parseNotes(fs.readFileSync('catatan_presenter_pptx.md','utf8'),pptxNotes),web:parseNotes(fs.readFileSync('catatan_presenter.md','utf8'))};
 const embeddedFonts=fonts
   .split('\n').filter(line=>line.includes('poppins-latin-')? !line.includes('-700-'):line.includes('-500-'))
   .join('\n').replace(/url\('(assets\/fonts\/[^']+)'\)/g,(_,file)=>
@@ -42,7 +42,7 @@ fs.writeFileSync('teleprompter.html',prompter);
 
 // Publish the browser files only. The scripts, notes in Markdown and test output stay local.
 fs.mkdirSync('dist',{recursive:true});
-for(const file of ['index.html','presentasi_cctv.html','teleprompter.html','presentasi_cctv.pdf']){
+for(const file of ['index.html','presentasi_cctv.html','teleprompter.html','presentasi_cctv.pdf','presentasi_cctv_statis.pptx']){
   fs.copyFileSync(file,'dist/'+file);
 }
 fs.cpSync('assets','dist/assets',{recursive:true});

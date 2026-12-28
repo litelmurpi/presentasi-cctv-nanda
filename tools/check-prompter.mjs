@@ -17,8 +17,10 @@ try{
   const get=s=>p.locator(s),tap=s=>get(s).tap(),text=s=>get(s).textContent();
   const shot=async n=>p.screenshot({path:'.test-results/teleprompter-'+n+'.png'});
   await p.goto(url);await p.evaluate(()=>document.fonts.ready);
-  const notes=JSON.parse(await text('#notes'));
-  assert.equal(notes.slides.length,12);assert.equal(notes.questions.length,12);
+  const versions=JSON.parse(await text('#notes'));
+  const notes=versions.pptx;
+  assert.equal(notes.slides.length,19);assert.equal(versions.web.slides.length,14);assert.equal(notes.questions.length,12);
+  assert.equal(await get('#version').inputValue(),'pptx');
   assert.equal(await text('#duration'),'00:25');assert.equal(await text('#number'),'01');
   assert.ok(await get('#back').isDisabled());assert.ok(await get('.line.now').isVisible());
   await shot('naskah');
@@ -42,7 +44,7 @@ try{
   await p.touchscreen.tap(160,315);assert.equal(await text('#toggle span'),'Lanjutkan');
   await tap('#forward');assert.equal(await text('#number'),'02');
   await tap('#back');await tap('#open-list');await tap('#picker .close');
-  for(let i=0;i<12;i++){
+  for(let i=0;i<19;i++){
     await tap('#open-list');await tap('#picker [data-index="'+i+'"]');
     assert.equal(await text('#number'),String(i+1).padStart(2,'0'));
     assert.equal(await text('#title'),notes.slides[i].title);
@@ -51,7 +53,7 @@ try{
     await get('#seek').fill(String(notes.slides[i].seconds));
     const last=await get('.line').last().boundingBox(),box=await get('#reader').boundingBox();
     assert.ok(last.y+last.height<=box.y+box.height+1,'ending '+i);
-    await tap('[data-mode="points"]');assert.equal(await get('.point').count(),3);
+    await tap('[data-mode="points"]');assert.equal(await get('.point').count(),notes.slides[i].points.length);
     if(i===10)await shot('poin');
     await tap('#toggle');assert.equal(await get('[data-mode="script"]').getAttribute('aria-pressed'),'true');
   }
@@ -61,7 +63,11 @@ try{
   await tap('details:visible summary');assert.ok((await text('details[open] p')).includes('2,42 TB'));
   await shot('jawaban');
   await get('#filter').fill('kosongsekali');assert.ok(await get('#empty').isVisible());
-  await get('#filter').fill('');await tap('#toggle');await p.goto(url+'#11');await p.waitForFunction(()=>document.querySelector('#number').textContent==='11');
+  await get('#filter').fill('');await tap('#toggle');await p.goto(url+'#19');await p.waitForFunction(()=>document.querySelector('#number').textContent==='19');
+  await get('#version').selectOption('web');await p.waitForFunction(()=>document.querySelector('.muted').textContent==='/ 14');
+  await p.goto(url+'?versi=web#14');await p.waitForFunction(()=>document.querySelector('#number').textContent==='14');
+  await get('#version').selectOption('pptx');await p.waitForFunction(()=>document.querySelector('.muted').textContent==='/ 19');
+  await p.goto(url+'#11');await p.waitForFunction(()=>document.querySelector('#number').textContent==='11');
   await tap('#toggle');await p.waitForTimeout(350);
   const cdp=await p.context().newCDPSession(p);
   const touch=(type,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:y?[{x:185,y}]:[]});
@@ -88,5 +94,5 @@ try{
   await tap('#type');await tap('#defaults');await tap('#done');await tap('[data-mode="script"]');
   await shot('desktop');
   assert.deepEqual(errors,[]);
-  console.log('OK',url,'12 scripts, 36 cues, 12 answers, search, manual & auto scroll, stage directions, stop at end, jump, theme, refresh, controls, eight viewport sizes at 40px. No external assets or console errors.');
+  console.log('OK',url,'19 scripts and points, 12 answers, search, manual & auto scroll, stage directions, stop at end, jump, theme, refresh, controls, eight viewport sizes at 40px. No external assets or console errors.');
 }finally{await browser.close()}

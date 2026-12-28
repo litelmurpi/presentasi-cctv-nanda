@@ -2,7 +2,7 @@ const $=(s,root=document)=>root.querySelector(s), all=(s,root=document)=>Array.f
 const slides=all('.slide'),next=$('#next'),prev=$('#prev'),toc=$('#toc'),full=$('#full');
 const reduce=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 let index=0,animations=[],startTouch,lastScroll=-1000,loading=false;
-const pageIndex=()=>Math.max(0,Math.min(11,(Number(location.hash.slice(1))||1)-1)|0);
+const pageIndex=()=>Math.max(0,Math.min(slides.length-1,(Number(location.hash.slice(1))||1)-1)|0);
 function loadModel(){
   if(loading)return;
   loading=true;
@@ -29,13 +29,13 @@ function enter(i,init=false){
   }
   if(i===5)loadModel();
   closeHotspot();
-  next.setAttribute('aria-label',i===11?'Kembali ke awal':'Slide berikutnya');
-  next.classList.toggle('restart',i===11);
+  next.setAttribute('aria-label',i===slides.length-1?'Kembali ke awal':'Slide berikutnya');
+  next.classList.toggle('restart',i===slides.length-1);
   prev.disabled=i===0;
-  document.body.classList.toggle('night',i===11);
+  document.body.classList.toggle('night',i===slides.length-1);
   $('.counter b').textContent=String(i+1).padStart(2,'0');
   $('.compact-progress').value=i+1;
-  $('.compact-progress').style.setProperty('--pos',i/11*100+'%');
+  $('.compact-progress').style.setProperty('--pos',i/(slides.length-1)*100+'%');
   $('.compact-progress').setAttribute('aria-valuetext',to.getAttribute('aria-label'));
   all('[data-index]').forEach(el=>{
     el.setAttribute('aria-current',Number(el.dataset.index)===i?'step':'false');
@@ -61,7 +61,7 @@ function pulse(el){
 }
 function stepForward(){enter(index+1)}
 function stepBack(){enter(index-1)}
-next.onclick=()=>index===11?enter(0):stepForward();
+next.onclick=()=>index===slides.length-1?enter(0):stepForward();
 prev.onclick=stepBack;
 addEventListener('hashchange',()=>enter(pageIndex()));
 $('.compact-progress').oninput=e=>enter(Number(e.target.value)-1);
@@ -210,7 +210,7 @@ document.addEventListener('keydown',e=>{
   if(e.key===' '&&e.target.closest('button,a,input'))return;
   const actions={ArrowLeft:stepBack,ArrowUp:stepBack,PageUp:stepBack,ArrowDown:stepForward,
     ArrowRight:stepForward,PageDown:stepForward,' ':stepForward,Home:()=>enter(0),
-    End:()=>enter(11),f:()=>full.click(),F:()=>full.click(),m:()=>$('#menu').click()};
+    End:()=>enter(slides.length-1),f:()=>full.click(),F:()=>full.click(),m:()=>$('#menu').click()};
   if(Object.hasOwn(actions,e.key)){e.preventDefault();if(!e.repeat)actions[e.key]()}
 });
 let acc=0,lastWheel=0;
